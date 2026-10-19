@@ -2,7 +2,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('token'); // or however you store the token
-  
+
   if (token) {
     const clonedReq = req.clone({
       setHeaders: {
@@ -11,6 +11,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     });
     return next(clonedReq);
   }
-  
+
   return next(req);
 };
