@@ -1,12 +1,13 @@
 import {Component, EventEmitter, Output} from '@angular/core';
 import {NgForOf} from "@angular/common";
-import {Router} from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 
 @Component({
   selector: 'app-top-brands',
   standalone: true,
   imports: [
-    NgForOf
+    NgForOf,
+    RouterLink
   ],
   templateUrl: './top-brands.component.html',
   styleUrl: './top-brands.component.scss'

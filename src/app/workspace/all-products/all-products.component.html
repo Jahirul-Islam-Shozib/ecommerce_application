@@ -123,6 +123,7 @@
         class="h-full"
         [product]="product"
         [qty]="getQty(product)"
+        [imagePreviewEnabled]="true"
         (add)="onAddClick($event)"
         (increment)="increaseQuantity($event)"
         (decrement)="decreaseQuantity($event)"

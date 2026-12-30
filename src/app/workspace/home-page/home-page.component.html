@@ -1,26 +1,55 @@
-<div class="grid grid-cols-12 gap-6 pt-6 min-6-screen">
+<div class="home-page">
+  <app-campaign-section></app-campaign-section>
 
-  <!-- Left Sidebar -->
-  <div class="col-span-12 md:col-span-3 flex flex-col gap-2">
-    <div class="block md:hidden">
-      <app-autocomplete-search>
-      </app-autocomplete-search>
+  <section class="benefits-strip" aria-label="Why shop with us">
+    <div class="benefit-card" *ngFor="let benefit of benefits">
+      <span class="benefit-icon" aria-hidden="true">
+        <i class="pi" [ngClass]="benefit.icon"></i>
+      </span>
+      <div>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.text }}</p>
+      </div>
     </div>
-    <app-top-brands class="hidden md:block"></app-top-brands>
-    <app-new-products class="hidden md:block"></app-new-products>
-  </div>
+  </section>
 
-  <!-- Right Content -->
-  <div class="col-span-12 md:col-span-9 flex flex-col gap-6">
+  <section class="home-section" aria-labelledby="home-categories-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">Browse the store</p>
+        <h2 id="home-categories-title">Shop by category</h2>
+      </div>
+      <a routerLink="/products" class="section-link">
+        View all products
+        <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+    </div>
 
-    <!-- Banner Section -->
-    <app-campaign-section></app-campaign-section>
-    <app-top-brands class="block md:hidden"></app-top-brands>
-<!--    <app-best-deals-products></app-best-deals-products>-->
+    <div class="category-grid">
+      <a
+        *ngFor="let category of categories"
+        routerLink="/products"
+        [queryParams]="{ category: category.key }"
+        class="category-card">
+        <span class="category-icon" aria-hidden="true">
+          <svg width="24" height="24">
+            <use [attr.href]="'assets/icons/hugeicons/product-categories.svg#' + category.icon"></use>
+          </svg>
+        </span>
+        <span class="category-name">{{ category.label }}</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section" aria-label="Popular products">
     <app-popular-products></app-popular-products>
-  </div>
+  </section>
+
+  <section class="home-section" aria-label="Top brands">
+    <app-top-brands></app-top-brands>
+  </section>
+
+  <section class="home-section" aria-label="New arrivals">
+    <app-new-products></app-new-products>
+  </section>
 </div>
-
-
-
-

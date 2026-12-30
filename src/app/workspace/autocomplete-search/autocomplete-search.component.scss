@@ -60,3 +60,89 @@
 .clear-icon:hover {
   color: #111827;
 }
+
+/* Topbar search variant */
+.autocomplete-wrapper.with-search-button {
+  width: 100%;
+
+  ::ng-deep .p-autocomplete {
+    display: flex;
+    width: 100%;
+  }
+
+  ::ng-deep .p-autocomplete-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 3.6rem 0 2.7rem;
+    border: 1px solid #d7ebeb;
+    border-radius: 12px;
+    background: #f4fbfb;
+    color: #1b3b2f;
+    font-size: 14px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:enabled:hover {
+      border-color: #bde5e5;
+    }
+
+    &:enabled:focus {
+      border-color: #27bcb8;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(39, 188, 184, 0.12);
+    }
+
+    &::placeholder {
+      color: #7b8f8f;
+    }
+  }
+
+  .search-leading-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    color: #7b8f8f;
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .clear-icon {
+    right: 3.6rem;
+  }
+
+  .search-submit {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #27bcb8;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(39, 188, 184, 0.22);
+    transform: translateY(-50%);
+    transition: background-color 0.2s ease;
+
+    i {
+      font-size: 15px;
+    }
+
+    &:hover {
+      background: #1da7a3;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #178f8b;
+      outline-offset: 2px;
+    }
+  }
+}

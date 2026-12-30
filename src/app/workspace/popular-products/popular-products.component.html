@@ -1,10 +1,16 @@
-<section class="mb-4">
-  <div class="flex items-center justify-between mb-4 md:mb-6">
-    <h2 class="text-lg md:text-xl font-semibold text-[#1b3b2f]">Popular Products</h2>
-    <a class="text-sm text-sky-600 hover:underline" routerLink="/products">See all products</a>
+<section>
+  <div class="flex items-end justify-between gap-4 mb-4 md:mb-6">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#178f8b] mb-1">Customer favourites</p>
+      <h2 class="text-xl md:text-2xl font-bold text-[#002d2c] leading-tight">Popular products</h2>
+    </div>
+    <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#178f8b] hover:text-[#0f766e] shrink-0" routerLink="/products">
+      See all products
+      <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+    </a>
   </div>
 
-  <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
 
     <ng-container *ngIf="loading">
       <p-skeleton *ngFor="let i of [1,2,3,4,5,6,7,8]" height="250px" borderRadius="12px"></p-skeleton>

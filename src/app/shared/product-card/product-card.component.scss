@@ -16,3 +16,68 @@
     font-size: 11px;
   }
 }
+
+.product-preview-image {
+  width: min(90vw, 52rem);
+  height: 75dvh;
+  object-fit: contain;
+}
+
+:host ::ng-deep .product-thumbnail {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  > img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &.p-image-preview > .p-image-preview-mask {
+    cursor: zoom-in;
+    opacity: 1;
+    background: transparent;
+
+    &:focus-visible {
+      outline: 2px solid #178f8b;
+      outline-offset: -2px;
+      border-radius: 0.5rem;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host ::ng-deep .product-thumbnail > img {
+    transition: transform 180ms ease-out;
+  }
+
+  :host .product-card:hover ::ng-deep .product-thumbnail > img {
+    transform: scale(1.04);
+  }
+}
+
+.product-preview-indicator {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(0, 45, 44, 0.7);
+  color: white;
+  opacity: 0;
+}
+
+:host ::ng-deep .p-image-preview-mask:focus-visible .product-preview-indicator {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-preview-indicator {
+    font-size: 1.5rem;
+    width: 3rem;
+    height: 3rem;
+    opacity: 1;
+  }
+}

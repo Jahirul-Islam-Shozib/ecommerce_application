@@ -24,6 +24,9 @@ export interface AutoCompleteCompleteEvent {
   styleUrl: './autocomplete-search.component.scss'
 })
 export class AutocompleteSearchComponent implements OnInit {
+  @Input() showSearchButton = false;
+  @Input() placeholder = 'Search products...';
+
   selectedProduct!: any;
   searchedProducts: any;
   filteredProducts: any[] = [];
@@ -44,7 +47,7 @@ export class AutocompleteSearchComponent implements OnInit {
     // split query into words
     const words: string[] = query.split(/\s+/);
 
-    this.filteredProducts = this.searchedProducts.filter((product: any) => {
+    this.filteredProducts = (this.searchedProducts || []).filter((product: any) => {
       const name: string = product?.name?.toLowerCase() || '';
 
       // return true only if *every* word is contained in the product name
@@ -71,6 +74,35 @@ export class AutocompleteSearchComponent implements OnInit {
   clearSelectedProduct() {
     this.selectedProduct = null;
     this.filteredProducts = [];
-    this.router.navigate(['/products']);
+
+    const currentPath = this.router.url.split('?')[0].split('#')[0];
+    if (currentPath !== '/') {
+      this.router.navigate(['/products']);
+    }
+  }
+
+  onSearchEnter(event: Event) {
+    if (!this.showSearchButton) {
+      return;
+    }
+
+    event.preventDefault();
+    this.submitSearch();
+  }
+
+  submitSearch() {
+    if (this.selectedProduct && typeof this.selectedProduct === 'object' && this.selectedProduct._id) {
+      this.onProductSelect({ value: this.selectedProduct });
+      return;
+    }
+
+    const query = typeof this.selectedProduct === 'string' ? this.selectedProduct.trim() : '';
+    if (!query) {
+      return;
+    }
+
+    this.router.navigate(['/products'], {
+      queryParams: { q: query }
+    });
   }
 }

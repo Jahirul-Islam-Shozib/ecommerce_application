@@ -47,7 +47,8 @@ export class LoginComponent implements OnInit {
 
     this.loginForm = this.fb.group({
       identifier: ['', [Validators.required, Validators.pattern(/^01[0-9]{9}$/)]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      rememberMe: [true]
     });
   }
 
@@ -58,10 +59,10 @@ export class LoginComponent implements OnInit {
       return;
     }
 
-    const {identifier, password} = this.loginForm.value;
+    const {identifier, password, rememberMe} = this.loginForm.value;
     this.loading = true;
 
-    this.authService.login(identifier, password).subscribe({
+    this.authService.login(identifier, password, rememberMe).subscribe({
       next: (res: LoginResponse) => {
         this.messageService.add({
           severity: 'success',

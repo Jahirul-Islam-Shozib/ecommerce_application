@@ -1,28 +1,15 @@
 import {Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {Router, RouterLink} from "@angular/router";
-import {FormsModule} from "@angular/forms";
-import {DropdownModule} from "primeng/dropdown";
-import {Product, ProductService} from "../../service/product.service";
+import {ProductService} from "../../service/product.service";
 import {BadgeModule} from 'primeng/badge';
 import {OverlayBadgeModule} from 'primeng/overlaybadge';
 import {CommonModule} from "@angular/common";
-import {DialogModule} from 'primeng/dialog';
 import {DialogCartComponent} from "../dialog-cart/dialog-cart.component";
 import {CartStateService} from "../../service/cart-state.service";
 import {AutocompleteSearchComponent} from "../../workspace/autocomplete-search/autocomplete-search.component";
 import {MessageService} from "primeng/api";
-import {Select} from "primeng/select";
 import {AuthService, AuthUser} from "../../service/auth.service";
 import {Subscription} from "rxjs";
-
-interface SignUpUser {
-  name: string;
-  company: string;
-  employeeId: string;
-  phone: string;
-  email: string;
-  password: string;
-}
 
 @Component({
   selector: 'app-navbar',
@@ -31,10 +18,7 @@ interface SignUpUser {
     RouterLink,
     BadgeModule,
     OverlayBadgeModule,
-    FormsModule,
-    DropdownModule,
     CommonModule,
-    DialogModule,
     DialogCartComponent,
     AutocompleteSearchComponent,
   ],
@@ -47,20 +31,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   menuOpen: boolean = false;
   private subs = new Subscription();
 
-  products: any[] = [];
   currentUser: AuthUser | null = null;
-  isMobile: boolean = false;
   isScrolled = false;
-  userMenuOptions = [
-    {label: 'Profile', value: 'profile'},
-    {label: 'Orders', value: 'orders'},
-    {label: 'Logout', value: 'logout'}
-  ];
-
-  @HostListener('window:resize', [])
-  onResize() {
-    this.isMobile = window.innerWidth < 768;
-  }
 
   @HostListener('window:scroll', [])
   onScroll() {
@@ -77,7 +49,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadCurrentUser();
-    this.isMobile = window.innerWidth < 768;
     this.onScroll();
 
     this.subs.add(
@@ -92,9 +63,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   loadCurrentUser(): void {
-    this.authService.currentUser$.subscribe(user => {
-      this.currentUser = user;
-    });
+    this.subs.add(
+      this.authService.currentUser$.subscribe(user => {
+        this.currentUser = user;
+      })
+    );
   }
 
   get isLoggedIn(): boolean {
@@ -119,16 +92,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
         this.router.navigate(['/my-orders']);
         break;
       case 'logout':
-        this.authService.logout().subscribe({
-          next: () => this.router.navigate(['/auth/login']),
-          error: () => this.router.navigate(['/auth/login'])
-        });
+        this.authService.logout();
+        this.router.navigate(['/auth/login']);
         break;
     }
   }
 
   openCart() {
-    console.log(this.productService.getCart());
     if (this.productService.getCartItemCount() === 0) {
       this.messageService.add({
         severity: 'info',

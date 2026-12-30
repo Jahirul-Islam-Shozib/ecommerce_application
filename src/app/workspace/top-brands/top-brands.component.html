@@ -1,14 +1,28 @@
-<div class="bg-white rounded-md md:p-4 mb-4 top-brands-container">
-  <h2 class="text-lg md:text-xl font-semibold mb-2 md:mb-4 md:border-b pb-2">Top Brands</h2>
-  <ul
-    class="flex flex-row overflow-x-auto gap-4 md:flex-col md:overflow-x-visible md:gap-0 md:space-y-4"
-  >
+<section class="brands-section">
+  <div class="section-heading">
+    <div>
+      <p class="section-eyebrow">Brands you trust</p>
+      <h2>Top brands</h2>
+    </div>
+    <a routerLink="/products" class="section-link">
+      Shop all products
+      <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <ul class="brand-list scrollbar-hide">
     <li
       *ngFor="let brand of brands"
-      class="flex justify-center md:justify-start items-center gap-2 min-w-[120px] p-1 md:px-2 md:py-1 rounded-md cursor-pointer brand-item"
-      (click)="getBrandProduct(brand)">
-      <img [src]="brand.image" [alt]="brand.name" class="w-8 h-8 md:w-12 md:h-12 object-contain"/>
-      <span class="text-sm">{{ brand.name }}</span>
+      class="brand-card"
+      (click)="getBrandProduct(brand)"
+      (keydown.enter)="getBrandProduct(brand)"
+      tabindex="0"
+      role="button">
+      <span class="brand-logo">
+        <img [src]="brand.image" [alt]="brand.name" loading="lazy" />
+      </span>
+      <span class="brand-name">{{ brand.name }}</span>
+      <i class="pi pi-arrow-up-right brand-arrow" aria-hidden="true"></i>
     </li>
   </ul>
-</div>
+</section>

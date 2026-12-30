@@ -1,15 +1,29 @@
-<div class="bg-white rounded-lg p-4 new-products-container">
-  <h2 class="text-xl font-bold mb-4 border-b pb-2">New Products</h2>
-  <div class="space-y-4">
-    <div *ngFor="let product of newProducts" class="flex items-center gap-4">
-      <div class="w-16 h-16 flex items-center justify-center rounded-md overflow-hidden border border-[#D7EBEB]">
-        <img [src]="product.image" class="w-12 h-12 object-cover" [alt]="product.name" />
-      </div>
-      <div class="flex-1 min-w-0">
-        <p class="text-sm ">{{ product.name }}</p>
-        <p class="font-bold text-green-700">{{ product.price }}৳</p>
-      </div>
+<section class="new-products-section">
+  <div class="section-heading">
+    <div>
+      <p class="section-eyebrow">Just landed</p>
+      <h2>New arrivals</h2>
     </div>
-    <!-- Repeat -->
+    <a routerLink="/products" class="section-link">
+      Browse all products
+      <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+    </a>
   </div>
-</div>
+
+  <div class="new-products-grid">
+    <a
+      *ngFor="let product of newProducts"
+      routerLink="/products"
+      [queryParams]="{ q: product.query }"
+      class="new-product-card">
+      <div class="new-product-image">
+        <span class="new-badge">New</span>
+        <img [src]="product.image" [alt]="product.name" loading="lazy" />
+      </div>
+      <div class="new-product-info">
+        <p class="new-product-name">{{ product.name }}</p>
+        <p class="new-product-price">{{ product.price }}৳</p>
+      </div>
+    </a>
+  </div>
+</section>

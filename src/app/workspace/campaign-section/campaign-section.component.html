@@ -1,16 +1,59 @@
-<div class="campaign-wrapper">
-  <div class="slider bg-blue-100 rounded-md">
-    <img
-      *ngFor="let image of imageList; let i = index"
-      [src]="image.src"
-      [alt]="image.alt"
-      [class.active]="i === currentIndex"
-    />
+<section class="hero">
+  <div class="hero-copy">
+    <span class="hero-eyebrow">
+      <i class="pi pi-sparkles" aria-hidden="true"></i>
+      Square employee store
+    </span>
+
+    <h1>Everyday essentials, <span>all in one place.</span></h1>
+
+    <p class="hero-text">
+      From kitchen staples to personal care, shop trusted brands at prices made for you.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/products" class="hero-btn hero-btn-primary">
+        Shop all products
+        <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+      <a
+        routerLink="/products"
+        [queryParams]="{ category: 'BEVERAGES' }"
+        class="hero-btn hero-btn-secondary">
+        Explore beverages
+      </a>
+    </div>
   </div>
 
-  <div class="overlay"></div>
+  <div class="hero-showcase">
+    <a
+      routerLink="/products"
+      [queryParams]="{ q: 'Revive Perfect Skin Glow Up SPF 15+ Lotion' }"
+      class="showcase-card showcase-main">
+      <span class="showcase-tag">Personal care</span>
+      <img
+        src="assets/images/Revive-Glowup-Lotion-pack.png"
+        alt="Revive Glow Up Lotion" />
+    </a>
 
-  <div class="shop-btn">
-    <p-button label="Shop Now" outlined severity="secondary" routerLink="/products"></p-button>
+    <a
+      routerLink="/products"
+      [queryParams]="{ q: 'Maya Rosehip' }"
+      class="showcase-card showcase-small">
+      <span class="showcase-tag">Skin care</span>
+      <img
+        src="assets/images/maya/Maya-Rosehip-Cream-Product-img.png"
+        alt="Maya Rosehip Oil and Acne Control Gel Cream" />
+    </a>
+
+    <a
+      routerLink="/products"
+      [queryParams]="{ q: 'Zerocal' }"
+      class="showcase-card showcase-small">
+      <span class="showcase-tag">Beverages</span>
+      <img
+        src="assets/images/zerocal-orange-jar-pack.png"
+        alt="Zerocal Zero Sugar Orange drink powder" />
+    </a>
   </div>
-</div>
+</section>

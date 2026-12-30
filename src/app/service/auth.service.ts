@@ -42,7 +42,7 @@ export class AuthService {
     return this.http.post<User>(`${this.baseUrl}/register`, user);
   }
 
-  login(identifier: string, password: string): Observable<LoginResponse> {
+  login(identifier: string, password: string, rememberMe = false): Observable<LoginResponse> {
     return this.http
       .post<LoginResponse>(`${this.baseUrl}/login`, {identifier, password})
       .pipe(
@@ -50,26 +50,25 @@ export class AuthService {
           const user = res.data.user;
           const token = res.data.token;
 
+          this.clearStoredSession();
+          const storage = rememberMe ? localStorage : sessionStorage;
+          storage.setItem('currentUser', JSON.stringify(user));
+          storage.setItem('token', token);
           this.currentUserSubject.next(user);
-          sessionStorage.setItem('currentUser', JSON.stringify(user));
-          localStorage.setItem('token', token);
         })
       );
   }
 
-  logout(): Observable<any> {
-    return this.http.post(`${this.baseUrl}/logout`, {}).pipe(
-      tap({
-        next: () => this.clearSession(),
-        error: () => this.clearSession()
-      })
-    );
+  logout(): void {
+    this.clearStoredSession();
+    this.currentUserSubject.next(null);
   }
 
-  private clearSession(): void {
-    this.currentUserSubject.next(null);
-    sessionStorage.removeItem('currentUser');
-    localStorage.removeItem('token');
+  private clearStoredSession(): void {
+    for (const storage of [sessionStorage, localStorage]) {
+      storage.removeItem('currentUser');
+      storage.removeItem('token');
+    }
   }
 
   get currentUser(): AuthUser | null {
@@ -77,14 +76,24 @@ export class AuthService {
   }
 
   private loadInitialUser(): AuthUser | null {
-    const saved = sessionStorage.getItem('currentUser');
-    if (!saved) return null;
-
-    try {
-      return JSON.parse(saved) as AuthUser;
-    } catch {
-      sessionStorage.removeItem('currentUser');
-      return null;
+    for (const storage of [sessionStorage, localStorage]) {
+      const saved = storage.getItem('currentUser');
+      const token = storage.getItem('token');
+      if (saved && token) {
+        try {
+          const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+          const {exp} = JSON.parse(atob(payload));
+          const user = JSON.parse(saved) as AuthUser | null;
+          if (user?._id && typeof exp === 'number' && exp * 1000 > Date.now()) {
+            return user;
+          }
+        } catch {
+          // Clear malformed stored login data below.
+        }
+      }
+      storage.removeItem('currentUser');
+      storage.removeItem('token');
     }
+    return null;
   }
 }

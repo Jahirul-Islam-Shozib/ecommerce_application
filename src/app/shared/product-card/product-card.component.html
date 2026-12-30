@@ -1,18 +1,36 @@
-<div class="group bg-white border border-[#D7EBEB] rounded-lg md:p-4 p-2 relative h-full">
+<div class="product-card bg-white border border-[#D7EBEB] rounded-xl md:p-4 p-2 relative h-full transition-shadow duration-200 hover:shadow-[0_8px_22px_rgba(0,45,44,0.07)]">
   <div>
     <div
-      class="bg-[#DFEEEE] rounded-lg overflow-hidden p-2 h-[150px] flex items-center justify-center bg-transparent">
-      <img
-        *ngIf="!imageError && product.image"
-        [src]="product.image.startsWith('http') || product.image.startsWith('data:') ? product.image : 'data:image/png;base64,' + product.image"
+      class="rounded-lg overflow-hidden p-2 h-[150px] flex items-center justify-center">
+      <p-image
+        *ngIf="!imageError && imageSrc; else imagePlaceholder"
+        [src]="imageSrc"
         [alt]="product.name"
-        class="h-full object-contain transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105"
-        (error)="imageError = true"
-      />
-      <div *ngIf="imageError || !product.image" class="img-placeholder">
-        <i class="pi pi-image"></i>
-        <span>No image</span>
-      </div>
+        [preview]="imagePreviewEnabled"
+        appendTo="body"
+        class="block w-full h-full"
+        styleClass="product-thumbnail"
+        (onImageError)="imageError = true"
+      >
+        <ng-template #indicator>
+          <i class="pi pi-eye product-preview-indicator" aria-hidden="true"></i>
+        </ng-template>
+        <ng-template #preview let-style="style" let-previewCallback="previewCallback">
+          <img
+            [src]="imageSrc"
+            [alt]="product.name"
+            [ngStyle]="style"
+            class="product-preview-image"
+            (click)="previewCallback()"
+          />
+        </ng-template>
+      </p-image>
+      <ng-template #imagePlaceholder>
+        <div class="img-placeholder">
+          <i class="pi pi-image"></i>
+          <span>No image</span>
+        </div>
+      </ng-template>
     </div>
     <div class="flex justify-between text-xs text-gray-400 mt-2 mb-1">
       <span>{{ product.brand }}</span>

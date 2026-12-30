@@ -1,37 +1,39 @@
-<div class="autocomplete-wrapper">
-<p-autoComplete
-  [(ngModel)]="selectedProduct"
-  [suggestions]="filteredProducts"
-  (completeMethod)="filterProduct($event)"
-  (onSelect)="onProductSelect($event)"
-  optionLabel="name"
-  placeholder="Search products..."
-  class="custom-autocomplete"
->
-  <!-- Item Template -->
-  <ng-template let-product pTemplate="item">
-    <div class="flex items-center gap-3 w-full hover:bg-gray-100 rounded transition">
-      <!--      <img-->
-      <!--        [src]="'data:image/png;base64,' + product.image"-->
-      <!--        alt="{{product.name}}"-->
-      <!--        class="product-thumb"-->
-      <!--      />-->
+<div
+  class="autocomplete-wrapper"
+  [class.with-search-button]="showSearchButton"
+  (keydown.enter)="onSearchEnter($event)">
+  <i
+    *ngIf="showSearchButton"
+    class="pi pi-search search-leading-icon"
+    aria-hidden="true"></i>
 
-      <img
-        [src]="product.image"
-        alt="{{product.name}}"
-        class="product-thumb"
-      />
-      <div class="text-gray-800 font-medium">{{ product.name }}</div>
-      <div class="text-gray-500 font-normal">{{ product.weightValue }} {{ product.weightUnit }}</div>
-    </div>
-  </ng-template>
+  <p-autoComplete
+    [(ngModel)]="selectedProduct"
+    [suggestions]="filteredProducts"
+    (completeMethod)="filterProduct($event)"
+    (onSelect)="onProductSelect($event)"
+    optionLabel="name"
+    [placeholder]="placeholder"
+    class="custom-autocomplete"
+  >
+    <!-- Item Template -->
+    <ng-template let-product pTemplate="item">
+      <div class="flex items-center gap-3 w-full hover:bg-gray-100 rounded transition">
+        <img
+          [src]="product.image"
+          alt="{{product.name}}"
+          class="product-thumb"
+        />
+        <div class="text-gray-800 font-medium">{{ product.name }}</div>
+        <div class="text-gray-500 font-normal">{{ product.weightValue }} {{ product.weightUnit }}</div>
+      </div>
+    </ng-template>
 
-  <!-- Header Template -->
-  <ng-template pTemplate="header">
-    <div class="font-medium px-3 py-2">Available Products</div>
-  </ng-template>
-</p-autoComplete>
+    <!-- Header Template -->
+    <ng-template pTemplate="header">
+      <div class="font-medium px-3 py-2">Available Products</div>
+    </ng-template>
+  </p-autoComplete>
 
   <i
     *ngIf="selectedProduct"
@@ -40,7 +42,16 @@
   ></i>
 
   <i
-    *ngIf="!selectedProduct"
+    *ngIf="!selectedProduct && !showSearchButton"
     class="pi pi-search clear-icon"
   ></i>
+
+  <button
+    *ngIf="showSearchButton"
+    type="button"
+    class="search-submit"
+    (click)="submitSearch()"
+    aria-label="Search products">
+    <i class="pi pi-search" aria-hidden="true"></i>
+  </button>
 </div>
